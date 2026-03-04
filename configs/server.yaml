@@ -1,0 +1,17 @@
+# server.yaml — minimal server configuration
+listen_ports: [53, 80, 123, 443, 500, 1194, 3478, 4500, 8443, 51820]
+psk: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+
+probe_responses:
+  dns:
+    enabled: true
+    upstream: "8.8.8.8:53"
+  ntp:
+    enabled: true
+  quic:
+    enabled: true
+  stun:
+    enabled: true
+
+log_level: "info"
+log_file: ""

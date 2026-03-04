@@ -1,0 +1,34 @@
+# UDP Bypass Lab — client configuration
+server: "x.x.x.x"
+psk: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+
+server_ports: [53, 80, 123, 443, 500, 1194, 3478, 4500, 8443, 51820]
+source_port:
+  mode: "ephemeral"
+mimicry:
+  protocol: "none"
+  quic:
+    version: 1
+    dcid_length: 8
+    sni: "www.google.com"
+    pad_initial: true
+  dns:
+    base_domain: "cdn.example.com"
+    query_type: 1
+payload:
+  size: 1000
+  entropy_mode: "shaped"
+fragment:
+  enabled: true
+  min_frag_size: 0
+  max_frag_size: 40
+  frag_delay_ms: 15
+  order: "sequential"
+timing:
+  mode: "jitter"
+  interval_ms: 80
+test:
+  count: 12
+  timeout_ms: 1000
+  auto_sweep: true
+  verbose: false
