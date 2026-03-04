@@ -1,4 +1,4 @@
-# udpx — UDP DPI Bypass Lab - redhatx7/udpx
+# udpx — UDP DPI Bypass Lab
 
 A comprehensive tool for testing UDP deep packet inspection (DPI) bypass strategies. Consists of two binaries:
 
